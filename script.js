@@ -1291,5 +1291,103 @@
       });
     }
   }
+/* -----------------------------------------------------------
+   16. SEASON STATS DASHBOARD (with count-up animation)
+   -----------------------------------------------------------
+   Counts ONLY nests whose `year` matches the current calendar
+   year. Auto-resets to zero on Jan 1 because the calendar year
+   is recalculated on every page load.
+   ----------------------------------------------------------- */
 
+function formatNumber(n) {
+  return Number(n).toLocaleString("en-US");
+}
+
+// Counts from `from` → `to` over ~800ms, updating `el` each frame.
+function animateCount(el, to, duration) {
+  duration = duration || 800;
+  var from = 0;
+  var startTime = null;
+
+  function step(timestamp) {
+    if (!startTime) startTime = timestamp;
+    var progress = Math.min((timestamp - startTime) / duration, 1);
+    // easeOutCubic for a nice slow-down at the end
+    var eased = 1 - Math.pow(1 - progress, 3);
+    var current = Math.round(from + (to - from) * eased);
+    el.textContent = formatNumber(current);
+
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    } else {
+      el.textContent = formatNumber(to);
+      el.classList.add("is-counted");
+      // remove the class so it can re-trigger on later updates
+      setTimeout(function () { el.classList.remove("is-counted"); }, 600);
+    }
+  }
+
+  requestAnimationFrame(step);
+}
+
+function renderDashboard(animate) {
+  var nestEl      = document.getElementById("dashNestCount");
+  var eggEl       = document.getElementById("dashEggCount");
+  var yearNestLbl = document.getElementById("dashYearLabel");
+  var yearEggLbl  = document.getElementById("dashYearLabelEggs");
+  if (!nestEl || !eggEl) return;
+
+  var currentYear = new Date().getFullYear();
+
+  // Update the "(2026)" labels so they always match the real year
+  if (yearNestLbl) yearNestLbl.textContent = "(" + currentYear + ")";
+  if (yearEggLbl)  yearEggLbl.textContent  = "(" + currentYear + ")";
+
+  // If data failed to load, show zeros instead of stale values
+  if (!allNests.length) {
+    nestEl.textContent = "0";
+    eggEl.textContent  = "0";
+    return;
+  }
+
+  var nestCount = 0;
+  var eggTotal  = 0;
+
+  for (var i = 0; i < allNests.length; i++) {
+    var n = allNests[i];
+    if (Number(n.year) === currentYear) {
+      nestCount += 1;
+      eggTotal  += Number(n.eggCount) || 0;
+    }
+  }
+
+  if (animate) {
+    animateCount(nestEl, nestCount, 1500);
+    animateCount(eggEl,  eggTotal, 1500);
+  } else {
+    nestEl.textContent = formatNumber(nestCount);
+    eggEl.textContent  = formatNumber(eggTotal);
+  }
+}
+
+// First paint: wait for the loading screen to start fading out,
+// then animate the numbers up from zero so the user actually sees it.
+//
+// The loading screen is removed after 2000ms + 600ms fade = 2600ms.
+// We start the count-up at 1900ms (just as the fade begins) so the
+// animation is fully underway by the time the page is visible.
+setTimeout(function () {
+  renderDashboard(true);
+}, 3100);
+
+// If the tab is left open across midnight on New Year's Eve,
+// re-run within one minute so the dashboard flips to zeros.
+var _dashLastYear = new Date().getFullYear();
+setInterval(function () {
+  var y = new Date().getFullYear();
+  if (y !== _dashLastYear) {
+    _dashLastYear = y;
+    renderDashboard(true);
+  }
+}, 60 * 1000);
 })(); // <-- This is the very last line of the file. Make sure it's there!

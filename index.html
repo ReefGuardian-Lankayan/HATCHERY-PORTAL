@@ -74,7 +74,34 @@
 
     </div>
   </header>
+<!-- ============================================================
+     SEASON STATS DASHBOARD (current calendar year only)
+     ============================================================ -->
+<section class="dashboard" id="dashboard" aria-label="Current season statistics">
+  <div class="dashboard__inner">
 
+    <div class="dashboard__card">
+      <span class="dashboard__icon" aria-hidden="true">🥚</span>
+      <div class="dashboard__text">
+        <p class="dashboard__label">
+          Nests This Year <span class="dashboard__year" id="dashYearLabel">(2026)</span>
+        </p>
+        <p class="dashboard__value" id="dashNestCount">0</p>
+      </div>
+    </div>
+
+    <div class="dashboard__card">
+      <span class="dashboard__icon" aria-hidden="true">🐢</span>
+      <div class="dashboard__text">
+        <p class="dashboard__label">
+          Eggs This Year <span class="dashboard__year" id="dashYearLabelEggs">(2026)</span>
+        </p>
+        <p class="dashboard__value" id="dashEggCount">0</p>
+      </div>
+    </div>
+
+  </div>
+</section>
   <!-- ============================================================
        SEARCH & FILTER BAR (sticky on scroll)
        ============================================================ -->
@@ -365,6 +392,6 @@
        ============================================================ -->
   <script src="nests.js" defer></script>
   <script src="script.js" defer></script>
-  <link rel="stylesheet" href="style.css?v=13" />
+  <link rel="stylesheet" href="style.css?v=14" />
 </body>
 </html>

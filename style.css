@@ -1383,3 +1383,156 @@ input[type="date"]:hover::-webkit-calendar-picker-indicator {
     transform: scale(1); /* Pops to full size */
   }
 }
+/* =============================================================
+   SEASON STATS DASHBOARD
+   ============================================================= */
+.dashboard {
+  padding: 16px var(--gutter);
+  background: linear-gradient(180deg, #ecfdf5 0%, transparent 100%);
+}
+
+.dashboard__inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dashboard__card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--white);
+  border: 1px solid #d1fae5;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboard__icon {
+  font-size: 28px;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.dashboard__text {
+  min-width: 0;
+}
+
+.dashboard__label {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate-500);
+}
+
+.dashboard__value {
+  margin: 2px 0 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--emerald-900);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Desktop: larger values + wider cards */
+@media (min-width: 720px) {
+  .dashboard__value {
+    font-size: 1.9rem;
+  }
+  .dashboard__card {
+    padding: 18px 20px;
+  }
+  .dashboard__icon {
+    font-size: 34px;
+  }
+}
+/* =============================================================
+   SEASON STATS DASHBOARD
+   ============================================================= */
+.dashboard {
+  padding: 16px var(--gutter);
+  background: linear-gradient(180deg, #ecfdf5 0%, transparent 100%);
+}
+
+.dashboard__inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dashboard__card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--white);
+  border: 1px solid #d1fae5;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboard__icon {
+  font-size: 28px;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.dashboard__text {
+  min-width: 0;
+}
+
+.dashboard__label {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate-500);
+}
+
+.dashboard__year {
+  font-weight: 600;
+  color: var(--slate-400, #94a3b8);
+  letter-spacing: 0.02em;
+}
+
+.dashboard__value {
+  margin: 2px 0 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--emerald-900);
+  font-variant-numeric: tabular-nums;
+  /* Smoothly animates the width as digits grow/shrink, prevents jitter */
+  transition: color 0.2s ease;
+}
+
+/* Optional: brief highlight flash when the count-up animation finishes */
+.dashboard__value.is-counted {
+  animation: dash-pop 0.5s ease;
+}
+
+@keyframes dash-pop {
+  0%   { transform: scale(1);    color: var(--emerald-900); }
+  40%  { transform: scale(1.08); color: var(--emerald-600); }
+  100% { transform: scale(1);    color: var(--emerald-900); }
+}
+
+/* Desktop: bigger values + roomier cards */
+@media (min-width: 720px) {
+  .dashboard__value {
+    font-size: 1.9rem;
+  }
+  .dashboard__card {
+    padding: 18px 20px;
+  }
+  .dashboard__icon {
+    font-size: 34px;
+  }
+}
