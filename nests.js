@@ -561,7 +561,7 @@ const nestsData = [
 { id: "2026-Nest #409", year: 2026, species: 1, layDate: "2026-10-17", eggCount: 59, hatchedDay: null, adopter: null },
 { id: "2026-Nest #410", year: 2026, species: 1, layDate: "2026-10-18", eggCount: 122, hatchedDay: null, adopter: null },
 { id: "2026-Nest #411", year: 2026, species: 1, layDate: "2026-10-18", eggCount: 78, hatchedDay: null, adopter: null },
-{ id: "2026-Nest #412", year: 2026, species: 1, layDate: "2026-10-19", eggCount: 133, hatchedDay: null, adopter: null },
+{ id: "2026-Nest #412", year: 2026, species: 1, layDate: "2026-10-19", eggCount: 133, hatchedDay: "2026-12-14", adopter: null },
 { id: "2026-Nest #413", year: 2026, species: 1, layDate: "2026-10-22", eggCount: 88, hatchedDay: null, adopter: null },
 { id: "2026-Nest #414", year: 2026, species: 1, layDate: "2026-10-25", eggCount: 73, hatchedDay: null, adopter: "Anabel.C" },
 { id: "2026-Nest #415", year: 2026, species: 1, layDate: "2026-10-25", eggCount: 100, hatchedDay: null, adopter: "Matthew Murray" },
